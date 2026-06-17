@@ -1,0 +1,13 @@
+{
+  "name": "visakithan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify-ready portfolio for Pararajasingam Visakithan.",
+  "scripts": {
+    "dev": "node scripts/static-server.mjs",
+    "build": "node -e \"console.log('Static site: publish the frontend directory')\""
+  },
+  "dependencies": {
+    "pdf-parse": "^2.4.5"
+  }
+}
