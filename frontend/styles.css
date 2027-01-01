@@ -478,12 +478,12 @@ html[data-theme="light"] .theme-toggle .icon-sun {
   position: relative;
   width: min(1320px, calc(100% - 2.5rem));
   margin: 0 auto;
-  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  padding: clamp(2.75rem, 4.5vw, 4rem) 0;
 }
 
 .section-header {
   max-width: 820px;
-  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
 
 .section-header.center {
@@ -542,10 +542,10 @@ p {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  gap: clamp(2.25rem, 4.5vw, 4rem);
   align-items: center;
-  min-height: calc(100vh - 5.5rem);
-  padding-top: clamp(2.2rem, 4vh, 3.6rem);
+  min-height: clamp(520px, calc(100vh - 6.5rem), 740px);
+  padding: clamp(1.5rem, 3vh, 2.5rem) 0 clamp(2.25rem, 4vw, 3.5rem);
 }
 
 .hero-copy {
@@ -752,7 +752,7 @@ p {
 /* 3D Hero Stage */
 .hero-stage {
   position: relative;
-  min-height: 580px;
+  min-height: 490px;
   display: grid;
   place-items: center;
   perspective: 1400px;
@@ -1350,7 +1350,7 @@ p {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
 
 .project-heading .section-title {
@@ -1619,7 +1619,7 @@ p {
    CONTACT HUB
    ========================================================= */
 .contact-section {
-  padding-bottom: 6.5rem;
+  padding-bottom: clamp(3rem, 5vw, 4.25rem);
 }
 
 .contact-hero {
@@ -1799,7 +1799,7 @@ html[data-theme="light"] .form-note.is-error {
 
 textarea {
   resize: vertical;
-  min-height: 140px;
+  min-height: 118px;
 }
 
 .form-note {
@@ -1853,7 +1853,7 @@ textarea {
 .footer-inner {
   width: min(1320px, calc(100% - 2.5rem));
   margin: 0 auto;
-  padding: 2.5rem 0;
+  padding: 1.85rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1985,7 +1985,7 @@ textarea {
   }
 
   .hero-stage {
-    min-height: 480px;
+    min-height: 430px;
   }
 
   .about-narrative { grid-column: span 12; }
@@ -2080,7 +2080,12 @@ textarea {
 
   .section {
     width: calc(100% - 1.5rem);
-    padding: 3.75rem 0;
+    padding: 2.35rem 0;
+  }
+
+  .hero {
+    padding-top: 1.15rem;
+    padding-bottom: 2rem;
   }
 
   .hero-title {
@@ -2088,7 +2093,7 @@ textarea {
   }
 
   .hero-stage {
-    min-height: 390px;
+    min-height: 350px;
   }
 
   .hero-depth-rig {
