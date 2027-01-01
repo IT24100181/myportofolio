@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,215 +8,537 @@
       content="Portfolio of Pararajasingam Visakithan, a software engineering student and full stack developer."
     />
     <title>Pararajasingam Visakithan | Full Stack Developer</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=10" />
   </head>
   <body>
-    <div class="noise"></div>
-    <header class="site-header">
-      <a class="brand" href="#home">Pararajasingam Visakithan</a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-        <a class="resume-link" href="./assets/Pararajasingam_Visakithan_CV.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-      </nav>
+    <!-- Ambient atmospheric layers & scroll progress -->
+    <div class="ambient-canvas" aria-hidden="true">
+      <canvas id="ambient-world-canvas" class="ambient-world-canvas"></canvas>
+      <div class="ambient-orb orb-a"></div>
+      <div class="ambient-orb orb-b"></div>
+      <div class="ambient-grid"></div>
+      <div class="cursor-glow"></div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <!-- Floating Liquid Glass Navigation -->
+    <header class="site-header" id="top-header">
+      <div class="nav-shell">
+        <a class="brand" href="#home" data-magnetic>
+          <span class="brand-mark" aria-hidden="true">PV</span>
+          <span class="brand-text">Pararajasingam Visakithan</span>
+        </a>
+
+        <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+          <span class="nav-liquid-pill" aria-hidden="true"></span>
+          <a href="#about" data-nav-link="about">About</a>
+          <a href="#skills" data-nav-link="skills">Skills</a>
+          <a href="#projects" data-nav-link="projects">Projects</a>
+          <a href="#experience" data-nav-link="experience">Experience</a>
+          <a href="#contact" data-nav-link="contact">Contact</a>
+          <a
+            class="resume-link mobile-only"
+            href="./assets/Pararajasingam_Visakithan_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            aria-pressed="false"
+            title="Toggle dark / light mode"
+            data-magnetic
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2v2.4M12 19.6V22M4.93 4.93l1.7 1.7M17.37 17.37l1.7 1.7M2 12h2.4M19.6 12H22M4.93 19.07l1.7-1.7M17.37 6.63l1.7-1.7" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7z" />
+            </svg>
+          </button>
+
+          <a
+            class="resume-link desktop-only"
+            href="./assets/Pararajasingam_Visakithan_CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+          >
+            <span>Resume</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+          </a>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
     </header>
 
     <main>
+      <!-- CREATIVE 3D HERO SECTION -->
       <section id="home" class="hero section">
         <div class="hero-copy">
-          <p class="eyebrow"><span>Available for new opportunities</span></p>
-          <h1 class="hero-title">
-            <span>Pararajasingam</span>
-            <span>Visakithan</span>
+          <p class="eyebrow">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span class="eyebrow-text">Available for new opportunities</span>
+          </p>
+
+          <h1 class="hero-title" aria-label="Pararajasingam Visakithan">
+            <span class="kinetic-line" data-kinetic>Pararajasingam</span>
+            <span class="kinetic-line accent-metallic" data-kinetic>Visakithan</span>
           </h1>
-          <p class="hero-role">Full Stack Developer & DevOps Enthusiast building reliable digital systems.</p>
+
+          <p class="hero-role">Full Stack Developer &amp; DevOps Enthusiast building reliable digital systems.</p>
           <p class="hero-text">
             I build full-stack web and mobile applications with Java, Spring Boot, React Native, Flutter,
             PostgreSQL, and cloud-ready CI/CD practices.
           </p>
+
           <div class="hero-actions">
-            <a class="button primary" href="#projects">Explore Work</a>
-            <a class="button ghost" href="#contact">Get In Touch</a>
+            <a class="button primary" href="#projects" data-magnetic>
+              <span>Explore Work</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a class="button ghost" href="#contact" data-magnetic>
+              <span>Get In Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-telemetry" aria-hidden="true">
+            <div class="telemetry-item">
+              <span class="telemetry-label">ARCHITECTURE</span>
+              <span class="telemetry-value">Full Stack &middot; Mobile</span>
+            </div>
+            <div class="telemetry-divider"></div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">CORE STACK</span>
+              <span class="telemetry-value">Java &middot; Spring Boot &middot; AWS</span>
+            </div>
+            <div class="telemetry-divider"></div>
+            <div class="telemetry-item">
+              <span class="telemetry-label">BASE</span>
+              <span class="telemetry-value">Colombo, LK</span>
+            </div>
           </div>
         </div>
 
-        <div class="hero-stage" aria-label="Portrait of Pararajasingam Visakithan">
-          <div class="cyber-grid"></div>
-          <div class="data-rain" aria-hidden="true">
-            <span style="--x: 8%; --delay: -1s">0101</span>
-            <span style="--x: 24%; --delay: -4s">API</span>
-            <span style="--x: 48%; --delay: -2s">DEV</span>
-            <span style="--x: 71%; --delay: -6s">AWS</span>
-            <span style="--x: 88%; --delay: -3s">1011</span>
-          </div>
-          <div class="portrait-aura"></div>
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orbit orbit-three"></div>
-          <div class="portrait-card tilt-card">
-            <div class="holo-corners" aria-hidden="true"></div>
-            <div class="head-backlight" aria-hidden="true"></div>
-            <div class="scanline"></div>
-            <img src="./assets/visakithan-cutout-clean.png" alt="Pararajasingam Visakithan" />
+        <div class="hero-stage" aria-label="Interactive 3D composition and portrait of Pararajasingam Visakithan">
+          <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+
+          <div class="hero-depth-rig" data-parallax-rig>
+            <div class="stage-ring stage-ring-outer" aria-hidden="true"></div>
+            <div class="stage-ring stage-ring-inner" aria-hidden="true"></div>
+
+            <div class="portrait-card tilt-card glass-surface" data-portrait-dome>
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <div class="portrait-rim-light" aria-hidden="true"></div>
+              <div class="portrait-grid-overlay" aria-hidden="true"></div>
+              <div class="portrait-lens-glint" aria-hidden="true"></div>
+              <img src="./assets/visakithan-cutout-clean.png" alt="Pararajasingam Visakithan" />
+            </div>
+
+            <canvas id="hero-3d-front-canvas" class="hero-3d-front-canvas" aria-hidden="true"></canvas>
+
+            <div class="float-panel float-panel-top glass-surface" data-float-depth="1.35" aria-hidden="true">
+              <span class="panel-dot"></span>
+              <div>
+                <small>BACKEND &amp; CLOUD</small>
+                <strong>Spring Boot &middot; AWS EC2</strong>
+              </div>
+            </div>
+
+            <div class="float-panel float-panel-bottom glass-surface" data-float-depth="1.6" aria-hidden="true">
+              <span class="panel-icon">{ }</span>
+              <div>
+                <small>MOBILE &amp; DATA</small>
+                <strong>React Native &middot; PostgreSQL</strong>
+              </div>
+            </div>
+
+            <div class="float-panel float-panel-badge glass-surface" data-float-depth="1.15" aria-hidden="true">
+              <span class="badge-code">CI/CD</span>
+              <span>GitHub Actions</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="about" class="section split-section">
-        <div>
-          <h2>Engineering student with practical full-stack project experience.</h2>
-          <p>
-            I am an Information Technology HND student focused on building production-minded web and mobile
-            software. My strongest work sits where frontend, backend, database design, authentication,
-            automation, and deployment meet.
-          </p>
-          <div class="metric-grid">
-            <div class="metric">
-              <strong>2+</strong>
-              <span>Years learning and building</span>
-            </div>
-            <div class="metric">
-              <strong>6+</strong>
-              <span>Completed projects</span>
-            </div>
-          </div>
+      <!-- ABOUT SECTION — ASYMMETRICAL BENTO GRID -->
+      <section id="about" class="section">
+        <div class="section-header">
+          <p class="section-kicker">01 // Engineering Profile</p>
+          <h2 class="section-title" data-reveal-text>Engineering student with practical full-stack project experience.</h2>
         </div>
-        <div class="terminal-card tilt-card">
-          <div class="terminal-top">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-          <pre><code>const developer = {
+
+        <div class="bento-about">
+          <article class="bento-card about-narrative glass-surface tilt-card" data-bento>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="card-tag">SYSTEMS MINDSET</div>
+            <p class="lead-copy">
+              I am an Information Technology HND student focused on building production-minded web and mobile
+              software. My strongest work sits where frontend, backend, database design, authentication,
+              automation, and deployment meet.
+            </p>
+            <div class="pillar-strip" aria-label="Core engineering focus areas">
+              <span>Frontend</span>
+              <span>Backend</span>
+              <span>Database Design</span>
+              <span>Authentication</span>
+              <span>Automation</span>
+              <span>Deployment</span>
+            </div>
+          </article>
+
+          <article class="bento-card terminal-card glass-surface tilt-card" data-bento>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="terminal-top">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="terminal-filename">developer.config.js</span>
+              <button class="copy-code-btn" type="button" aria-label="Copy developer snippet">
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+            <pre><code id="dev-snippet">const developer = {
   name: "Pararajasingam Visakithan",
   focus: ["Full Stack", "Mobile", "DevOps"],
   stack: ["Java", "Spring Boot", "React Native"],
   mission: "Build useful systems with clean execution"
 };</code></pre>
+          </article>
+
+          <article class="bento-card metric glass-surface tilt-card" data-bento>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <span class="metric-index">01</span>
+            <strong data-count="2" data-suffix="+">2+</strong>
+            <span>Years learning and building</span>
+          </article>
+
+          <article class="bento-card metric glass-surface tilt-card" data-bento>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <span class="metric-index">02</span>
+            <strong data-count="6" data-suffix="+">6+</strong>
+            <span>Completed projects</span>
+          </article>
+
+          <article class="bento-card pipeline-card glass-surface tilt-card" data-bento>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="pipeline-head">
+              <span class="card-tag">DELIVERY PIPELINE</span>
+              <span class="pipeline-status">Production-Minded</span>
+            </div>
+            <div class="pipeline-flow" aria-hidden="true">
+              <div class="pipe-node"><span>01</span><strong>Design</strong></div>
+              <div class="pipe-connector"></div>
+              <div class="pipe-node"><span>02</span><strong>API &amp; DB</strong></div>
+              <div class="pipe-connector"></div>
+              <div class="pipe-node"><span>03</span><strong>Auth &amp; Test</strong></div>
+              <div class="pipe-connector"></div>
+              <div class="pipe-node"><span>04</span><strong>CI/CD Cloud</strong></div>
+            </div>
+          </article>
         </div>
       </section>
 
+      <!-- SKILLS SECTION — CONNECTED BENTO MATRIX -->
       <section id="skills" class="section">
-        <div class="section-heading center">
-          <h2>Tools refined for modern applications.</h2>
+        <div class="section-header center">
+          <p class="section-kicker">02 // Technical Architecture</p>
+          <h2 class="section-title" data-reveal-text>Tools refined for modern applications.</h2>
         </div>
-        <div class="skills-grid">
-          <article class="skill-panel">
-            <h3>Software Engineering</h3>
-            <div class="tag-list">
-              <span>SDLC</span>
-              <span>OOP</span>
-              <span>Data Structures</span>
-              <span>REST APIs</span>
-              <span>Microservices</span>
-              <span>Agile</span>
+
+        <div class="skills-grid bento-skills">
+          <article class="skill-panel glass-surface tilt-card" data-bento data-skill-group="engineering">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="panel-header">
+              <span class="panel-kicker">FOUNDATIONS</span>
+              <h3>Software Engineering</h3>
+            </div>
+            <div class="architecture-nodes">
+              <div class="tag-list">
+                <span>SDLC</span>
+                <span>OOP</span>
+                <span>Data Structures</span>
+                <span>REST APIs</span>
+                <span>Microservices</span>
+                <span>Agile</span>
+              </div>
+              <svg class="circuit-trace" viewBox="0 0 360 54" aria-hidden="true">
+                <path d="M12 27 H95 L118 12 H242 L265 27 H348" />
+                <path d="M40 44 H145 L168 27 H295" />
+                <circle cx="12" cy="27" r="3.5" />
+                <circle cx="180" cy="12" r="3.5" />
+                <circle cx="348" cy="27" r="3.5" />
+              </svg>
             </div>
           </article>
-          <article class="skill-panel">
-            <h3>Core Languages</h3>
+
+          <article class="skill-panel glass-surface tilt-card" data-bento data-skill-group="languages">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="panel-header">
+              <span class="panel-kicker">SYNTAX &amp; RUNTIME</span>
+              <h3>Core Languages</h3>
+            </div>
             <div class="chip-grid">
-              <span>Java</span>
-              <span>Python</span>
-              <span>JavaScript</span>
-              <span>TypeScript</span>
-              <span>Dart</span>
-              <span>SQL</span>
+              <span><i>01</i>Java</span>
+              <span><i>02</i>Python</span>
+              <span><i>03</i>JavaScript</span>
+              <span><i>04</i>TypeScript</span>
+              <span><i>05</i>Dart</span>
+              <span><i>06</i>SQL</span>
             </div>
           </article>
-          <article class="skill-panel wide">
-            <h3>Frameworks, Cloud & Tools</h3>
+
+          <article class="skill-panel wide glass-surface tilt-card" data-bento data-skill-group="cloud">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="panel-header">
+              <span class="panel-kicker">PRODUCTION STACK</span>
+              <h3>Frameworks, Cloud &amp; Tools</h3>
+            </div>
             <div class="progress-grid">
-              <div><span>Spring Boot</span><i style="--level: 88%"></i></div>
-              <div><span>React Native</span><i style="--level: 82%"></i></div>
-              <div><span>Flutter</span><i style="--level: 72%"></i></div>
-              <div><span>AWS EC2</span><i style="--level: 68%"></i></div>
-              <div><span>GitHub Actions</span><i style="--level: 76%"></i></div>
-              <div><span>PostgreSQL</span><i style="--level: 80%"></i></div>
+              <div class="skill-meter" style="--level: 88%">
+                <div class="meter-top">
+                  <span>Spring Boot</span>
+                  <em>88%</em>
+                </div>
+                <div class="meter-track"><i></i></div>
+              </div>
+              <div class="skill-meter" style="--level: 82%">
+                <div class="meter-top">
+                  <span>React Native</span>
+                  <em>82%</em>
+                </div>
+                <div class="meter-track"><i></i></div>
+              </div>
+              <div class="skill-meter" style="--level: 72%">
+                <div class="meter-top">
+                  <span>Flutter</span>
+                  <em>72%</em>
+                </div>
+                <div class="meter-track"><i></i></div>
+              </div>
+              <div class="skill-meter" style="--level: 68%">
+                <div class="meter-top">
+                  <span>AWS EC2</span>
+                  <em>68%</em>
+                </div>
+                <div class="meter-track"><i></i></div>
+              </div>
+              <div class="skill-meter" style="--level: 76%">
+                <div class="meter-top">
+                  <span>GitHub Actions</span>
+                  <em>76%</em>
+                </div>
+                <div class="meter-track"><i></i></div>
+              </div>
+              <div class="skill-meter" style="--level: 80%">
+                <div class="meter-top">
+                  <span>PostgreSQL</span>
+                  <em>80%</em>
+                </div>
+                <div class="meter-track"><i></i></div>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
+      <!-- PROJECTS GALLERY — FEATURED BENTO SHOWCASE -->
       <section id="projects" class="section">
-        <div class="section-heading project-heading">
+        <div class="project-heading">
           <div>
-            <h2>Real-world systems built for reliability and scale.</h2>
+            <p class="section-kicker">03 // Selected Systems</p>
+            <h2 class="section-title" data-reveal-text>Real-world systems built for reliability and scale.</h2>
+          </div>
+
+          <div class="project-controls" aria-label="Featured project switcher">
+            <span class="project-spotlight-label" id="project-spotlight-name">Featured: GovConnect</span>
+            <span class="project-counter" id="project-counter">01 / 03</span>
+            <button class="gallery-arrow" type="button" id="project-prev" aria-label="Show previous featured project" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
+            </button>
+            <button class="gallery-arrow" type="button" id="project-next" aria-label="Show next featured project" data-magnetic>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
           </div>
         </div>
-        <div class="project-grid">
-          <a class="project-card tilt-card" href="https://www.linkedin.com/posts/pararajasingam-visakithan-180020349_softwareengineering-springboot-microservices-activity-7460899298885423106-Ll-i?utm_source=share&utm_medium=member_android&rcm=ACoAAFcIsvAB_RoGEkU9CTuK4_8-e5PugQAMV9M" target="_blank" rel="noreferrer">
-            <div class="project-visual gov" data-image="./assets/projects/govconnect.png.jpeg"></div>
-            <h3>GovConnect</h3>
-            <p>
-              Citizen complaint platform with OTP authentication, routing, real-time tracking, SSE
-              notifications, authority portal, CI/CD, and AWS EC2 deployment.
-            </p>
-            <div class="mini-tags"><span>Spring Boot</span><span>React Native</span><span>AWS</span></div>
+
+        <div class="project-grid bento-projects">
+          <a
+            class="project-card featured-project glass-surface tilt-card is-spotlight"
+            data-project-index="0"
+            data-project-title="GovConnect"
+            href="https://www.linkedin.com/posts/pararajasingam-visakithan-180020349_softwareengineering-springboot-microservices-activity-7460899298885423106-Ll-i?utm_source=share&utm_medium=member_android&rcm=ACoAAFcIsvAB_RoGEkU9CTuK4_8-e5PugQAMV9M"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="project-visual gov has-image" data-image="./assets/projects/govconnect.png.jpeg">
+              <img src="./assets/projects/govconnect.png.jpeg" alt="GovConnect dashboard preview" loading="eager" decoding="async" />
+              <span class="project-index-badge">01 // FEATURED SYSTEM</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3>GovConnect</h3>
+                <span class="project-ext" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </span>
+              </div>
+              <p>
+                Citizen complaint platform with OTP authentication, routing, real-time tracking, SSE
+                notifications, authority portal, CI/CD, and AWS EC2 deployment.
+              </p>
+              <div class="mini-tags"><span>Spring Boot</span><span>React Native</span><span>AWS</span></div>
+            </div>
           </a>
-          <a class="project-card tilt-card" href="https://www.linkedin.com/posts/pararajasingam-visakithan-180020349_votingsys-java-springboot-ugcPost-7468971424313954304-FdB2/?utm_source=share&utm_medium=member_android&rcm=ACoAAFcIsvAB_RoGEkU9CTuK4_8-e5PugQAMV9M" target="_blank" rel="noreferrer">
-            <div class="project-visual vote" data-image="./assets/projects/votingsys.png.jpeg"></div>
-            <h3>VotingSys</h3>
-            <p>
-              Secure online voting platform with role-based access, contestant management, vote analytics,
-              email notifications, and fraud detection.
-            </p>
-            <div class="mini-tags"><span>Spring Security</span><span>PostgreSQL</span></div>
+
+          <a
+            class="project-card glass-surface tilt-card"
+            data-project-index="1"
+            data-project-title="VotingSys"
+            href="https://www.linkedin.com/posts/pararajasingam-visakithan-180020349_votingsys-java-springboot-ugcPost-7468971424313954304-FdB2/?utm_source=share&utm_medium=member_android&rcm=ACoAAFcIsvAB_RoGEkU9CTuK4_8-e5PugQAMV9M"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="project-visual vote has-image" data-image="./assets/projects/votingsys.png.jpeg">
+              <img src="./assets/projects/votingsys.png.jpeg" alt="VotingSys platform preview" loading="eager" decoding="async" />
+              <span class="project-index-badge">02 // SECURITY &amp; ANALYTICS</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3>VotingSys</h3>
+                <span class="project-ext" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </span>
+              </div>
+              <p>
+                Secure online voting platform with role-based access, contestant management, vote analytics,
+                email notifications, and fraud detection.
+              </p>
+              <div class="mini-tags"><span>Spring Security</span><span>PostgreSQL</span></div>
+            </div>
           </a>
-          <a class="project-card tilt-card" href="https://www.linkedin.com/posts/pararajasingam-visakithan-180020349_flutter-dart-pos-activity-7465371336291381248-M79Q?utm_source=share&utm_medium=member_android&rcm=ACoAAFcIsvAB_RoGEkU9CTuK4_8-e5PugQAMV9M" target="_blank" rel="noreferrer">
-            <div class="project-visual pos" data-image="./assets/projects/thirumagal-pos.png.jpeg"></div>
-            <h3>Thirumagal POS</h3>
-            <p>
-              Offline-first POS and inventory system for billing, stock management, debt tracking, and
-              financial reports.
-            </p>
-            <div class="mini-tags"><span>SQLite</span><span>Flutter</span></div>
+
+          <a
+            class="project-card glass-surface tilt-card"
+            data-project-index="2"
+            data-project-title="Thirumagal POS"
+            href="https://www.linkedin.com/posts/pararajasingam-visakithan-180020349_flutter-dart-pos-activity-7465371336291381248-M79Q?utm_source=share&utm_medium=member_android&rcm=ACoAAFcIsvAB_RoGEkU9CTuK4_8-e5PugQAMV9M"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="project-visual pos has-image" data-image="./assets/projects/thirumagal-pos.png.jpeg">
+              <img src="./assets/projects/thirumagal-pos.png.jpeg" alt="Thirumagal POS mobile preview" loading="eager" decoding="async" />
+              <span class="project-index-badge">03 // OFFLINE-FIRST MOBILE</span>
+            </div>
+            <div class="project-body">
+              <div class="project-title-row">
+                <h3>Thirumagal POS</h3>
+                <span class="project-ext" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                </span>
+              </div>
+              <p>
+                Offline-first POS and inventory system for billing, stock management, debt tracking, and
+                financial reports.
+              </p>
+              <div class="mini-tags"><span>SQLite</span><span>Flutter</span></div>
+            </div>
           </a>
         </div>
       </section>
 
+      <!-- EXPERIENCE SECTION -->
       <section id="experience" class="section timeline-section">
-        <div class="section-heading center">
-          <h2>Built through focused academic and independent projects.</h2>
+        <div class="section-header center">
+          <p class="section-kicker">04 // Trajectory</p>
+          <h2 class="section-title" data-reveal-text>Built through focused academic and independent projects.</h2>
         </div>
+
         <div class="timeline">
-          <article>
-            <span>2024 - Present</span>
+          <article class="glass-surface tilt-card" data-bento>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="timeline-badge">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span>2024 - Present</span>
+            </div>
             <h3>HND in Information Technology</h3>
             <p>Sri Lanka Institute of Information Technology, focused on full stack development and software engineering foundations.</p>
           </article>
-          <article>
-            <span>Project Practice</span>
+
+          <article class="glass-surface tilt-card" data-bento>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="timeline-badge">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span>Project Practice</span>
+            </div>
             <h3>Full-stack and mobile systems</h3>
             <p>Built applications across POS, public complaint workflows, voting, IoT monitoring, recommendations, and booking systems.</p>
           </article>
         </div>
       </section>
 
+      <!-- CONTACT SECTION -->
       <section id="contact" class="section contact-section">
-        <div class="contact-hero">
-          <img src="./assets/visakithan-cutout-clean.png" alt="" />
+        <div class="contact-hero glass-surface" data-bento>
+          <div class="contact-avatar">
+            <img src="./assets/visakithan-cutout-clean.png" alt="" />
+          </div>
           <div>
             <p class="section-kicker">Get in touch</p>
-            <h2>Let's build something great together.</h2>
+            <h2 class="section-title" data-reveal-text>Let's build something great together.</h2>
           </div>
         </div>
+
         <div class="contact-grid">
           <aside class="contact-cards">
-            <a href="mailto:visakithan315@gmail.com">
+            <a
+              class="glass-surface tilt-card"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=visakithan315%40gmail.com&su=Portfolio%20Inquiry"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div class="card-spotlight" aria-hidden="true"></div>
               <span aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false">
                   <path d="M4 6.5h16v11H4z" />
@@ -226,16 +548,31 @@
               <strong>Email me</strong>
               visakithan315@gmail.com
             </a>
-            <a href="tel:+94740904918">
+
+            <a
+              class="glass-surface tilt-card"
+              href="https://wa.me/94740904918?text=Hi%20Visakithan%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div class="card-spotlight" aria-hidden="true"></div>
               <span aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false">
-                  <path d="M7 4h4l1.3 4-2.2 1.4a11 11 0 0 0 4.5 4.5L16 11.7l4 1.3v4a3 3 0 0 1-3.2 3A15 15 0 0 1 4 7.2 3 3 0 0 1 7 4z" />
+                  <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L4 20l1.1-4.3A8.5 8.5 0 1 1 21 11.5z" />
+                  <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
                 </svg>
               </span>
-              <strong>Call me</strong>
+              <strong>Text me</strong>
               +94 74 090 4918
             </a>
-            <a href="https://linkedin.com/in/pararajasingam-visakithan-180020349" target="_blank" rel="noreferrer">
+
+            <a
+              class="glass-surface tilt-card"
+              href="https://linkedin.com/in/pararajasingam-visakithan-180020349"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <div class="card-spotlight" aria-hidden="true"></div>
               <span aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false">
                   <path d="M6.5 10v8" />
@@ -247,7 +584,9 @@
               <strong>LinkedIn</strong>
               pararajasingam-visakithan
             </a>
-            <div>
+
+            <div class="glass-surface tilt-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
               <span aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false">
                   <path d="M12 21s7-5.4 7-11a7 7 0 0 0-14 0c0 5.6 7 11 7 11z" />
@@ -258,43 +597,68 @@
               Colombo, Sri Lanka
             </div>
           </aside>
-          <form class="contact-form" name="portfolio-contact" method="POST" data-netlify="true">
+
+          <form class="contact-form glass-surface" id="contact-form" name="portfolio-contact" method="POST" data-netlify="true" novalidate>
             <input type="hidden" name="form-name" value="portfolio-contact" />
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
             <label>
-              Full Name
-              <input name="name" type="text" placeholder="John Doe" required />
+              <span class="label-title">Full Name <span class="req-mark" aria-hidden="true">*</span></span>
+              <input name="name" type="text" placeholder="John Doe" aria-describedby="err-name" required />
+              <span class="field-error" id="err-name" aria-live="polite"></span>
             </label>
             <label>
               Email Address
-              <input name="email" type="email" placeholder="john@example.com" required />
+              <input name="email" type="email" placeholder="john@example.com" aria-describedby="err-email" />
+              <span class="field-error" id="err-email" aria-live="polite"></span>
             </label>
-            <label class="full">
+            <label>
+              <span class="label-title">Phone Number <span class="req-mark" aria-hidden="true">*</span></span>
+              <input name="phone" type="tel" placeholder="+94 74 090 4918" aria-describedby="err-phone" required />
+              <span class="field-error" id="err-phone" aria-live="polite"></span>
+            </label>
+            <label>
               Subject
-              <input name="subject" type="text" placeholder="Project Inquiry" required />
+              <input name="subject" type="text" placeholder="Project Inquiry" aria-describedby="err-subject" />
+              <span class="field-error" id="err-subject" aria-live="polite"></span>
             </label>
             <label class="full">
               Message
-              <textarea name="message" rows="7" placeholder="Tell me about your project..." required></textarea>
+              <textarea name="message" rows="7" placeholder="Tell me about your project..." aria-describedby="err-message"></textarea>
+              <span class="field-error" id="err-message" aria-live="polite"></span>
             </label>
-            <p class="form-note">Your data is protected.</p>
-            <button class="button primary" type="submit">Send Message</button>
+            <p class="form-note" id="contact-form-note" aria-live="polite">Your data is protected.</p>
+            <button class="button primary" type="submit" data-magnetic>
+              <span>Send Message</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
           </form>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div>
-        <a class="brand" href="#home">Pararajasingam Visakithan</a>
-        <p>(c) 2026 @_Pararajasingam_Visakithan.</p>
-      </div>
-      <div>
-        <a href="https://github.com/IT24100181" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/pararajasingam-visakithan-180020349" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="#contact">Contact</a>
+      <canvas id="footer-pulse-canvas" class="footer-pulse-line" aria-hidden="true"></canvas>
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="#home">
+            <span class="brand-mark" aria-hidden="true">PV</span>
+            <span class="brand-text">Pararajasingam Visakithan</span>
+          </a>
+          <p>(c) 2027 @_Pararajasingam_Visakithan.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/IT24100181" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/pararajasingam-visakithan-180020349" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="#contact">Contact</a>
+        </div>
       </div>
     </footer>
 
-    <script src="./script.js"></script>
+    <script src="./cyber-world.js?v=10"></script>
+    <script src="./hero-3d.js?v=10"></script>
+    <script src="./signal-line.js?v=10"></script>
+    <script src="./script.js?v=14"></script>
   </body>
 </html>
